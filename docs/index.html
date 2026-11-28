@@ -1,7 +1,7 @@
 <!--
   ============================================================
-  120Cell投影形状 3D引擎
-  (v0.0.7)
+  多胞形 3D引擎
+  (v0.0.8)
   详细日志: 见 开发日志.md
   ============================================================
 -->
@@ -11,17 +11,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>120-cell 微型引擎 (261001)</title>
+  <title>多胞形 Polytopes 微型引擎 (261001)</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
+  <!-- 左侧竖排一级选择栏: 120cells / CRPs / others -->
+  <div id="sidenav">
+    <div id="sidenav-indicator"></div>
+    <button class="sidenav-item" data-group="120cells">120cells</button>
+    <button class="sidenav-item" data-group="CRPs">CRPs</button>
+    <button class="sidenav-item" data-group="others">others</button>
+  </div>
+
+  <!-- 顶部二级选择栏: 内容由 nav.js 按一级选择动态渲染 -->
+  <div id="subnav"></div>
+  
   <div id="canvas-wrap"></div>
 
-  <div id="topnav">
-    <button id="btn-mode-c">120cell-C</button>
-    <button id="btn-mode-f">120cell-F</button>
-    <button id="btn-mode-v">120cell-V</button>
+  <!-- others 占位: 黑色背景 + 中心文字 -->
+  <div id="placeholder">
+    <span>待开发...</span>
   </div>
 
   <div id="sliderC">
@@ -32,11 +42,13 @@
     <span class="val" id="range-c-val">45</span>
   </div>
 
+<!--
   <div id="ui">
   <button id="btn-start">开始录制</button>
   <button id="btn-stop">停止并下载</button>
   </div>
-
+-->
+  
   <div id="hint">
     推荐使用 Chrome 浏览器 · <b>左键拖</b> 旋转 ·
     <b>滚轮</b> 缩放 ·

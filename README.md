@@ -1,6 +1,7 @@
 # Welcome to *Polytopes' Home*!
 欢迎来到 <mark>*络琪 玩具厂*</mark> !
 
+## 
 - Personal *magical* works~ ₍^˶ ╸𖥦  ╸˵^₎⟆\
 存放个人神秘作品的地方~
 - by ***Atopia***💜💛 \
@@ -12,18 +13,19 @@
 - First committed on **Oct 4th, 2026** \
 第一次提交于 **2026.10.4** (◍•ᴗ•◍)
 
-<kbd>What is it?</kbd> \
-A visual and interactive project dedicated to the <mark>Highly Symmetric Polytope</mark>~ \
-目前服务于 <mark>高对称多胞体</mark> 的可视化交互项目 ~ 
+## What is it?
+项目介绍: \
+A visual and interactive project dedicated to the <mark>Highly Symmetric Polytopes</mark>~ \
+目前服务于 <mark>高对称多胞形</mark> 的可视化交互项目 ~ 
 
-## Highly Symmetric Polytope · 3D-engine
-<mark>高对称多胞体 的 3D 引擎</mark>
-
-<kbd>How do I make it?</kbd> \
+## How is it built?
+主要分工: \
 Hand-derived ***math*** · AI-assisted ***code*** \
 **核心数学由作者手推**, AI 主要用于代码框架与实现
 
-### 功能实现与短期计划 (2026.10)
+## Milestones & To-do list.
+完成事项与短期计划 (2026.10)
+
 请参考[开发日志](./开发日志.md)
 
 - [x] 创建 3D 引擎的页面 (10.1)
@@ -36,9 +38,10 @@ Hand-derived ***math*** · AI-assisted ***code*** \
 - [ ] 其他 页面美术设计
 - [ ] 其他 可读性·可复用 的需求
 
+## Special thanks ~
 致谢: \
 **@ 1-PT-AxH-RV-0** (网友 支持!)\
 DeepSeek (AI 辅助)
 
-*Being updated…* \
+## *Being updated…*
 项目持续更新中！(◍＞◡＜◍)

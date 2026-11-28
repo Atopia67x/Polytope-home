@@ -1,5 +1,5 @@
 /**
- * 文件: js/math/matrixX.js
+ * 文件: js/math/linear/matrixX.js
  * N 维方阵类 (2 <= n <= 10)
  * 
  * 内部使用 列优先 (Column-Major) 存储
@@ -193,10 +193,10 @@ export class MatrixX {
       // 列优先存储下:
       // 行索引 r, 列索引 c => E[c * 4 + r]
       // 对应数学矩阵元素 M[r][c]
-      const m00 = E[0],  m01 = E[4],  m02 = E[8],  m03 = E[12];
-      const m10 = E[1],  m11 = E[5],  m12 = E[9],  m13 = E[13];
-      const m20 = E[2],  m21 = E[6],  m22 = E[10], m23 = E[14];
-      const m30 = E[3],  m31 = E[7],  m32 = E[11], m33 = E[15];
+      const m00 = E[0], m01 = E[4], m02 = E[8], m03 = E[12];
+      const m10 = E[1], m11 = E[5], m12 = E[9], m13 = E[13];
+      const m20 = E[2], m21 = E[6], m22 = E[10], m23 = E[14];
+      const m30 = E[3], m31 = E[7], m32 = E[11], m33 = E[15];
 
       // 2x2 子式 (用 |a b; c d| = ad - bc)
       const s0 = m00 * m11 - m10 * m01;
@@ -215,31 +215,31 @@ export class MatrixX {
 
       // 计算逆矩阵的每个元素 A⁻¹ = (1/det) * A*
       // 注意列优先: res.elements[col * 4 + row]
-      
+
       // 这里 AI 还是展开了原式
       // 第一行
-      res.elements[0] =  (m11*(m22*m33-m32*m23) - m12*(m21*m33-m31*m23) + m13*(m21*m32-m31*m22)) * invDet;
-      res.elements[4] = -(m01*(m22*m33-m32*m23) - m02*(m21*m33-m31*m23) + m03*(m21*m32-m31*m22)) * invDet;
-      res.elements[8] =  (m01*(m12*m33-m32*m13) - m02*(m11*m33-m31*m13) + m03*(m11*m32-m31*m12)) * invDet;
-      res.elements[12]= -(m01*(m12*m23-m22*m13) - m02*(m11*m23-m21*m13) + m03*(m11*m22-m21*m12)) * invDet;
+      res.elements[0] = (m11 * (m22 * m33 - m32 * m23) - m12 * (m21 * m33 - m31 * m23) + m13 * (m21 * m32 - m31 * m22)) * invDet;
+      res.elements[4] = -(m01 * (m22 * m33 - m32 * m23) - m02 * (m21 * m33 - m31 * m23) + m03 * (m21 * m32 - m31 * m22)) * invDet;
+      res.elements[8] = (m01 * (m12 * m33 - m32 * m13) - m02 * (m11 * m33 - m31 * m13) + m03 * (m11 * m32 - m31 * m12)) * invDet;
+      res.elements[12] = -(m01 * (m12 * m23 - m22 * m13) - m02 * (m11 * m23 - m21 * m13) + m03 * (m11 * m22 - m21 * m12)) * invDet;
 
       // 第二行
-      res.elements[1] = -(m10*(m22*m33-m32*m23) - m12*(m20*m33-m30*m23) + m13*(m20*m32-m30*m22)) * invDet;
-      res.elements[5] =  (m00*(m22*m33-m32*m23) - m02*(m20*m33-m30*m23) + m03*(m20*m32-m30*m22)) * invDet;
-      res.elements[9] = -(m00*(m12*m33-m32*m13) - m02*(m10*m33-m30*m13) + m03*(m10*m32-m30*m12)) * invDet;
-      res.elements[13]=  (m00*(m12*m23-m22*m13) - m02*(m10*m23-m20*m13) + m03*(m10*m22-m20*m12)) * invDet;
+      res.elements[1] = -(m10 * (m22 * m33 - m32 * m23) - m12 * (m20 * m33 - m30 * m23) + m13 * (m20 * m32 - m30 * m22)) * invDet;
+      res.elements[5] = (m00 * (m22 * m33 - m32 * m23) - m02 * (m20 * m33 - m30 * m23) + m03 * (m20 * m32 - m30 * m22)) * invDet;
+      res.elements[9] = -(m00 * (m12 * m33 - m32 * m13) - m02 * (m10 * m33 - m30 * m13) + m03 * (m10 * m32 - m30 * m12)) * invDet;
+      res.elements[13] = (m00 * (m12 * m23 - m22 * m13) - m02 * (m10 * m23 - m20 * m13) + m03 * (m10 * m22 - m20 * m12)) * invDet;
 
       // 第三行
-      res.elements[2] =  (m10*(m21*m33-m31*m23) - m11*(m20*m33-m30*m23) + m13*(m20*m31-m30*m21)) * invDet;
-      res.elements[6] = -(m00*(m21*m33-m31*m23) - m01*(m20*m33-m30*m23) + m03*(m20*m31-m30*m21)) * invDet;
-      res.elements[10]=  (m00*(m11*m33-m31*m13) - m01*(m10*m33-m30*m13) + m03*(m10*m31-m30*m11)) * invDet;
-      res.elements[14]= -(m00*(m11*m23-m21*m13) - m01*(m10*m23-m20*m13) + m03*(m10*m21-m20*m11)) * invDet;
+      res.elements[2] = (m10 * (m21 * m33 - m31 * m23) - m11 * (m20 * m33 - m30 * m23) + m13 * (m20 * m31 - m30 * m21)) * invDet;
+      res.elements[6] = -(m00 * (m21 * m33 - m31 * m23) - m01 * (m20 * m33 - m30 * m23) + m03 * (m20 * m31 - m30 * m21)) * invDet;
+      res.elements[10] = (m00 * (m11 * m33 - m31 * m13) - m01 * (m10 * m33 - m30 * m13) + m03 * (m10 * m31 - m30 * m11)) * invDet;
+      res.elements[14] = -(m00 * (m11 * m23 - m21 * m13) - m01 * (m10 * m23 - m20 * m13) + m03 * (m10 * m21 - m20 * m11)) * invDet;
 
       // 第四行
-      res.elements[3] = -(m10*(m21*m32-m31*m22) - m11*(m20*m32-m30*m22) + m12*(m20*m31-m30*m21)) * invDet;
-      res.elements[7] =  (m00*(m21*m32-m31*m22) - m01*(m20*m32-m30*m22) + m02*(m20*m31-m30*m21)) * invDet;
-      res.elements[11]= -(m00*(m11*m32-m31*m12) - m01*(m10*m32-m30*m12) + m02*(m10*m31-m30*m11)) * invDet;
-      res.elements[15]=  (m00*(m11*m22-m21*m12) - m01*(m10*m22-m20*m12) + m02*(m10*m21-m20*m11)) * invDet;
+      res.elements[3] = -(m10 * (m21 * m32 - m31 * m22) - m11 * (m20 * m32 - m30 * m22) + m12 * (m20 * m31 - m30 * m21)) * invDet;
+      res.elements[7] = (m00 * (m21 * m32 - m31 * m22) - m01 * (m20 * m32 - m30 * m22) + m02 * (m20 * m31 - m30 * m21)) * invDet;
+      res.elements[11] = -(m00 * (m11 * m32 - m31 * m12) - m01 * (m10 * m32 - m30 * m12) + m02 * (m10 * m31 - m30 * m11)) * invDet;
+      res.elements[15] = (m00 * (m11 * m22 - m21 * m12) - m01 * (m10 * m22 - m20 * m12) + m02 * (m10 * m21 - m20 * m11)) * invDet;
 
       return res;
     }

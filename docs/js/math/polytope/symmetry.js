@@ -1,5 +1,5 @@
 /**
- * 文件: js/math/polytopeSymmetry.js
+ * 文件: js/math/polytope/symmetry.js
  * 实现 生成 多胞形 对称群列表 (Symmetry Group List)
  * 实现 生成 多胞形 偏序集 (Poset)
  */

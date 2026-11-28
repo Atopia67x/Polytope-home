@@ -1,5 +1,5 @@
 /**
- * 文件: js/math/geometry.js
+ * 文件: js/math/polytope/geometry.js
  * 实现 计算 高对称多胞形 (Highly Symmetric Polytope) 的二胞角 (Dihedral Angle)
  * 实现 生成 对称矩阵 (Reflection Matrix)
  */

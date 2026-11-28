@@ -1,5 +1,5 @@
 /**
- * 文件: js/math/vectorX.js
+ * 文件: js/math/linear/vectorX.js
  * N 维向量类 (2 <= n <= 10)
  */
 

@@ -40,5 +40,5 @@ Hand-derived ***math*** · AI-assisted ***code*** \
 **@ 1-PT-AxH-RV-0** (网友 支持!)\
 DeepSeek (AI 辅助)
 
-项目持续更新中！ \
-*Being updated…* (◍＞◡＜◍)
+*Being updated…* \
+项目持续更新中！(◍＞◡＜◍)

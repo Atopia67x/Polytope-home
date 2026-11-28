@@ -1,0 +1,225 @@
+/**
+ * 文件：css/style.css
+ * 包含 120-Cell 引擎的全局样式, UI 按钮布局, 滑块和标签的排版
+ * 只有视觉样式, 不包含任何 JS 逻辑
+ */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #111;
+  font-family: system-ui, sans-serif;
+  color: #eee;
+}
+#canvas-wrap { position: fixed; inset: 0; z-index: 1; }
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 8px 14px;
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #aaa;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+#hint b { color: #6cf; }
+#hint.recording {
+  color: #ff4444;
+  border-color: #ff4444;
+  background: rgba(60, 0, 0, 0.85);
+}
+#hint.recording b {
+  color: #ff6666;
+}
+
+/*
+
+#ui {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+#ui button {
+  padding: 8px 14px;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#ui button:active {
+  transform: scale(0.96);
+}
+#ui button.active {
+  background: #6cf;
+  color: #111;
+  border-color: #6cf;
+}
+#ui button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+*/
+
+/* ---- 顶部二级选择栏 ---- */
+#subnav {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+#subnav button {
+  padding: 8px 14px;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: monospace;
+}
+#subnav button:active {
+  transform: scale(0.96);
+}
+#subnav button.active {
+  background: #6cf;
+  color: #111;
+  border-color: #6cf;
+}
+#subnav:empty {
+  display: none;
+}
+
+/* 120cell-C 的显示个数滑块 */
+#sliderC {
+  position: fixed;
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid #444;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #aaa;
+  backdrop-filter: blur(6px);
+}
+#sliderC button {
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: monospace;
+  line-height: 1;
+}
+#sliderC button:active {
+  transform: scale(0.94);
+}
+#sliderC input[type="range"] {
+  width: 160px;
+}
+#sliderC .val {
+  min-width: 2ch;
+  color: #6cf;
+  font-family: monospace;
+}
+
+/* 3D 悬浮标签样式 */
+.label {
+  color: #6cf;
+  font-family: monospace;
+  font-size: 12px;
+  background: rgba(0,0,0,0.65);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #6cf;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.label.axis { 
+  color: #ff6; 
+  border-color: #ff6; 
+  font-size: 13px; 
+}
+
+/* ---- 左侧一级选择栏 ---- */
+#sidenav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  z-index: 20;
+}
+#sidenav-indicator {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  height: 40px;
+  border-radius: 8px;
+  background: #7ec8D8;
+  opacity: 0.85;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+.sidenav-item {
+  position: relative;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 1;
+}
+.sidenav-item.active {
+  color: #123;
+  font-weight: 600;
+}
+
+/* ---- others 占位 ---- */
+#placeholder {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #383838;
+  font-size: 24px;
+  letter-spacing: 2px;
+  z-index: 10;
+}

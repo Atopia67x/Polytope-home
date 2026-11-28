@@ -6,10 +6,6 @@
  * 运行:
  *   node test/test.mjs
  */
-
-import * as THREE from 'three';
-
-//import assert from 'node:assert';
 import {
   getDihedralAngle,
   getNDAffineCoordinateValues,

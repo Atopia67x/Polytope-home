@@ -4,7 +4,6 @@
  * 实现 生成 对称矩阵 (Reflection Matrix)
  */
 
-import * as THREE from 'three';
 import { RED, RESET } from '../../data/constants.js';
 import { VectorX, isVector, EPS } from '../linear/vectorX.js';
 import { MatrixX, isMatrix } from '../linear/matrixX.js';

@@ -9,10 +9,9 @@ import { WHITE, lightenColor } from '../data/constants.js';
 
 import { affined } from '../math/transform.js';
 
-import { VectorX } from '../math/linear/vectorX.js';
+import { EPS, VectorX } from '../math/linear/vectorX.js';
 
 import {
-  EPS, // 允许误差
   dimensionSymbols,
   dimensionElements, getNDBasicVec
 } from '../math/polytope/geometry.js';
@@ -25,9 +24,10 @@ const GREEN = '\x1b[32m';
 const BLUE = '\x1b[34m';
 const RESET = '\x1b[0m';
 
-// 生成顶点 (?)
-// target 为 { scene, spawnedGroups } 形式的承载对象
-export function showPoints(vertices, vertexColor, target) {
+/**
+ * 生成顶点函数 (未启用)
+ */
+function showPoints(vertices, vertexColor, target) {
   const { scene, spawnedGroups } = target;
 
   const sphereGeo = new THREE.SphereGeometry(0.08, 8, 6);
@@ -51,7 +51,7 @@ export function showPoints(vertices, vertexColor, target) {
  * @param {Object} opts - 样式
  * @param {Object} target - { scene, spawnedGroups }
  */
-export function make3DShapeFromPoset(poset, opts = {}, target) {
+function make3DShapeFromPoset(poset, opts = {}, target) {
   const { vertexList, edgeList, faceList, cellList = [] } = poset;
   const { scene, spawnedGroups } = target;
 
@@ -195,7 +195,7 @@ export function make3DShapeFromPoset(poset, opts = {}, target) {
  * @param {any[]} opts 样式
  * @param {Object} target { scene, spawnedGroups }
  */
-export function makeShapeTransformed(source, scalar, rotator, translator, opts = {}, target) {
+function makeShapeTransformed(source, scalar, rotator, translator, opts = {}, target) {
   const [vertexList, edgeList, faceList] = source;
 
   const aff = affined(source).clone(); // 坐标系 转换矩阵
@@ -221,7 +221,7 @@ export function makeShapeTransformed(source, scalar, rotator, translator, opts =
  * 实践理念: 面向 经典正多胞形 (Classical Regular Polytopes, CRPs) 的 通用化建模方法论 (Methodology)
  * 按 CRPs 方法论 生成图形渲染 (目前仅适用于 n === 3 维)
  */
-export function makeShapeInCRPs(schlafli, rings, isTiling = false, opts, target) {
+function makeShapeInCRPs(schlafli, rings, isTiling = false, opts, target) {
   const builder = buildPoset(schlafli)
   const basicVec = getNDBasicVec(schlafli, rings);
   const poset = builder(basicVec);
@@ -233,7 +233,7 @@ export function makeShapeInCRPs(schlafli, rings, isTiling = false, opts, target)
  * @param {Object} poset 含顶点具体坐标 的 偏序集 对象
  * @returns {Object} 去重后的 偏序集 对象
  */
-export function cleanPoset(poset, isTiling = false) {
+function cleanPoset(poset, isTiling = false) {
   const dimE = dimensionSymbols.split('').map(e => dimensionElements[e]);
   const EPS_SQ = EPS * EPS;
 
@@ -473,9 +473,10 @@ export function cleanPoset(poset, isTiling = false) {
   return cleanedPoset;
 }
 
-// 删除名为 name 的对象
-// target 为 { scene, spawnedGroups }
-export function deletes(name, target) {
+/**
+ * 删除名为 name 的对象
+ */
+function deletes(name, target) {
   const { scene, spawnedGroups } = target;
   const targets = scene.children.filter(c => c.name === name);
   for (const g of targets) {
@@ -496,9 +497,10 @@ export function deletes(name, target) {
   return 0;
 }
 
-// 清空某套场景中由 makeShapeTransformed 生成的全部 group
-// target 为 { scene, spawnedGroups }
-export function clearSpawned(target) {
+/**
+  * 清空场景中生成的全部 group
+ */
+function clearSpawned(target) {
   const { scene, spawnedGroups } = target;
   for (const g of [...spawnedGroups]) {
     scene.remove(g);
@@ -513,3 +515,10 @@ export function clearSpawned(target) {
   }
   spawnedGroups.length = 0;
 }
+
+export {
+  makeShapeTransformed,
+  makeShapeInCRPs
+};
+
+export { deletes };

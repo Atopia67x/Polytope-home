@@ -20,19 +20,19 @@ const PERIOD = 19600; // 转一圈的毫秒数
 /**
  * 初始化相机的旋转参数 (只在录制模块内部使用)
  */
-export function initRecordingRotation(cameraC, controlsC) {
+function initRecordingRotation(cameraC, controlsC) {
   // 基于 Doe 计算旋转轴
   const face = vecToElement(Doe, Doe[2][0]);
   const edge = vecToElement(Doe, Doe[2][0].slice(0, 2));
-  
+
   vRotator = face.clone().normalize();
-  
+
   // 设置 120cell-C 的专属相机初始位置
   const cameraPosition = face.clone()
     .multiplyScalar(3)
     .add(edge).divideScalar(4)
     .multiplyScalar(10);
-    
+
   cameraC.position.copy(cameraPosition);
   cameraC.up.copy(face);
   controlsC.target.set(0, 0, 0);
@@ -46,7 +46,7 @@ export function initRecordingRotation(cameraC, controlsC) {
 /**
  * 提供给 animate 循环调用的旋转更新函数
  */
-export function updateRotation(cameraC, controlsC) {
+function updateRotation(cameraC, controlsC) {
   if (!isRotating) {
     cameraC.up.set(0, 1, 0);
     controlsC.enableZoom = true;
@@ -79,14 +79,14 @@ export function updateRotation(cameraC, controlsC) {
 /**
  * 外部查询是否正在旋转
  */
-export function getIsRotating() {
+function getIsRotating() {
   return isRotating;
 }
 
 /**
  * 绑定录制按钮
  */
-export function setupRecorder(renderer, cameraC, controlsC) {
+function setupRecorder(renderer, cameraC, controlsC) {
   // 初始化旋转所需的坐标数据
   initRecordingRotation(cameraC, controlsC);
 
@@ -116,7 +116,7 @@ export function setupRecorder(renderer, cameraC, controlsC) {
     mediaRecorder.onstop = () => {
       // 停止录制时，停止旋转
       isRotating = false;
-      
+
       const blob = new Blob(recordedChunks, { type: 'video/mp4' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -144,7 +144,7 @@ export function setupRecorder(renderer, cameraC, controlsC) {
 /**
  * 更新页面底部提示栏的文字状态
  */
-export function updateHint() {
+function updateHint() {
   const hintEl = document.getElementById('hint');
   const isRotating = getIsRotating(); // 调用本文件内的状态
 
@@ -162,3 +162,9 @@ export function updateHint() {
     }
   }
 }
+
+export {
+  updateRotation,
+  getIsRotating,
+  updateHint
+};

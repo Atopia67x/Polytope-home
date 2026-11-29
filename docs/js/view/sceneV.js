@@ -4,14 +4,14 @@
  */
 
 import { PHI, PH2, SQ5, SQ3, SQ2, SQ8, colorSet1 } from '../data/constants.js';
-const [YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE] = colorSet1;
+const [ YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE ] = colorSet1;
 
 import { Doe, Tet } from '../data/shapes.js';
 import { Scalar, Rotator, Translator } from '../math/transform.js';
 import { makeShapeTransformed } from '../core/renderer.js';
 
 // 260605 试验
-export function makeTet(layer, target, ...ids) {
+function makeTet(layer, target, ...ids) {
   let idName;
   if (ids.length === 1) {
     idName = String(ids[0]);
@@ -99,7 +99,7 @@ export function makeTet(layer, target, ...ids) {
   }*/
 }
 
-export function makeVScene(target) {
+function makeVScene(target) {
   {
     makeTet(0, target, 0); makeTet(0, target, 1); makeTet(0, target, 2); makeTet(0, target, 3);
     makeTet(1, target, 0); makeTet(1, target, 1); makeTet(1, target, 2); makeTet(1, target, 3);
@@ -110,3 +110,5 @@ export function makeVScene(target) {
   //makeTet(3, target, 2, 0); makeTet(3, target, 2, 1); makeTet(3, target, 2, 2);
   //makeTet(3, target, 3, 0); makeTet(3, target, 3, 1); makeTet(3, target, 3, 2);
 }
+
+export { makeVScene };

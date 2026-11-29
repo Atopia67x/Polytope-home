@@ -4,13 +4,13 @@
  */
 
 import { PHI, PH2, SQ1P2, colorSet1 } from '../data/constants.js';
-const [YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE] = colorSet1;
+const [ YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE ] = colorSet1;
 
 import { Doe, Peg } from '../data/shapes.js';
 import { Scalar, Rotator, Translator } from '../math/transform.js';
 import { makeShapeTransformed, makeShapeInCRPs } from '../core/renderer.js';
 
-export function makePegs(layer, target, ...ids) {
+function makePegs(layer, target, ...ids) {
   let idName;
   if (ids.length === 1) {
     idName = String(ids[0]);
@@ -82,9 +82,11 @@ export function makePegs(layer, target, ...ids) {
   }
 }
 
-export function makeFScene(target) {
+function makeFScene(target) {
   makePegs(0, target, 0); makePegs(0, target, 1);
   makePegs(1, target, 0); makePegs(1, target, 1); makePegs(1, target, 2); makePegs(1, target, 3); makePegs(1, target, 4);
   makePegs(2, target, 0); makePegs(2, target, 1); makePegs(2, target, 2); makePegs(2, target, 3); makePegs(2, target, 4);
   makePegs(3, target, 0, 0); makePegs(3, target, 0, 1); makePegs(3, target, 1, 0); makePegs(3, target, 1, 1);
 }
+
+export { makeFScene };

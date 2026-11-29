@@ -5,16 +5,9 @@
  */
 
 import * as THREE from 'three';
-import { VectorX, isVector } from '../linear/vectorX.js';
+import { RED, RESET } from '../../data/constants.js';
+import { VectorX, isVector, EPS } from '../linear/vectorX.js';
 import { MatrixX, isMatrix } from '../linear/matrixX.js';
-
-const RED = '\x1b[31m';
-const GREEN = '\x1b[32m';
-const BLUE = '\x1b[34m';
-const RESET = '\x1b[0m';
-
-// 浮点误差容差
-export const EPS = 1e-10;
 
 export const dimensionSymbols = 'vefctpxzy';
 export const dimensionElements = {
@@ -30,98 +23,56 @@ export const dimensionElements = {
 };
 
 /**
- * 三角函数值 浮点 (Float) 误差钳制 (Clamp): 仅当 |v| 接近 1 (误差级) 时钳到 ±1, 仅当 |v| 接近 0 (误差级) 时钳到 0,
+ * 三角函数值 浮点 (Float) 误差钳制 (Clamp)
+ * 
+ * 仅当 |v| 接近 1 (误差级) 时钳到 ±1 \
+ * 仅当 |v| 接近 0 (误差级) 时钳到 0 \
  * 明显越界 / NaN / Infinity 原样返回
- * @param {number} v
- * @returns {number}
+ * @param {number} v 浮点数
+ * @returns {number} 钳制后的结果
  */
 function clampFloat(v) {
   if (!Number.isFinite(v)) return v; // NaN / Infinity 不钳
-  if (v > 1 && v - 1 < EPS) return 1; // 1 + ε => 1
-  if (v < 1 && 1 - v < EPS) return 1; // 1 - ε => 1
-  if (v > 0 && v < EPS) return 0; // 0 + ε => 0
-  if (v < 0 && -v < EPS) return 0; // 0 - ε => 0
-  if (v > -1 && v - (-1) < EPS) return -1; // -1 + ε => -1
-  if (v < -1 && (-1) - v < EPS) return -1; // -1 - ε => -1
-  return v; // 正常 / 明显越界 原样
+  if (Math.abs(v - 1) < EPS) return 1; // 1 ± ε => 1
+  if (Math.abs(v) < EPS) return 0; // 0 ± ε => 0
+  if (Math.abs(v + 1) < EPS) return -1; // -1 ± ε => -1
+  return v;
 }
 
 /**
  * 浮点误差钳制 (Clamp) 应用于 复合的变量类型
- * @param {any} data 数值 (Number), 列表 (List), 矢量 (Vector), 或 矩阵 (Matrix)
- * @returns {any} 钳制后的结果
+ * @param {any} data 数值 · 列表 · 矢量 · 矩阵
+ * @returns {any}
  */
 export function clamp(data) {
-  // 0. 普通数字
+  // 0. 普通数字 (Number)
   if (typeof data === 'number') {
     return clampFloat(data);
   }
 
-  // 1. 普通数组
-  if (Array.isArray(data)) {
-    return data.map(item => clamp(item));
-  }
-
-  // 2. 防空
+  // 1. 非数字, 防空 (Null)
   if (data === null || typeof data !== 'object') {
     return data;
   }
 
-  // 3. 矩阵 (通用支持 MatrixX 和 Three.js Matrix3/4)
-  if (isMatrix(data) && typeof data.clone === 'function') {
-    const res = data.clone();
-
-    // 针对我们自定义的 MatrixX (Float64Array 存储)
-    if (res.isMatrixX) {
-      for (let i = 0; i < res.elements.length; i++) {
-        res.elements[i] = clampFloat(res.elements[i]);
-      }
-      return res;
-    }
-
-    // 针对 Three.js 的 Matrix3/4
-    if (res.isMatrix3 || res.isMatrix4) {
-      const elements = [];
-      for (const i of res.elements) {
-        elements.push(clampFloat(i));
-      }
-      res.elements = elements;
-      return res;
-    }
+  // 2. 普通数组 (List)
+  if (Array.isArray(data)) {
+    return data.map(item => clamp(item));
   }
 
-  // 4. 矢量 (通用支持 VectorX 和 Three.js Vector3/4)
-  if (isVector(data) && typeof data.clone === 'function') {
-    const res = data.clone();
-
-    // 针对我们自定义的 VectorX (Float64Array 存储)
-    if (res.isVectorX) {
-      for (let i = 0; i < res.elements.length; i++) {
-        res.elements[i] = clampFloat(res.elements[i]);
-      }
-      return res;
-    }
-
-    // 针对 Three.js 的 Vector3/4 (.x, .y, .z, .w 存储)
-    if (res.isVector3 || res.isVector4) {
-      res.x = clampFloat(res.x);
-      res.y = clampFloat(res.y);
-      res.z = clampFloat(res.z);
-      if (res.isVector4) {
-        res.w = clampFloat(res.w);
-      }
-      return res;
-    }
+  // 3. 矢量或矩阵 (Vector · Matrix)
+  if (isVector(data) || isMatrix(data)) {
+    data.elements.forEach((val, i, arr) => arr[i] = clampFloat(val));
+    return data;
   }
 
-  // 5. 普通对象 {} (深度遍历)
-  const result = {};
+  // 4. 普通对象 (Object)
   for (const key in data) {
     if (Object.prototype.hasOwnProperty.call(data, key)) {
-      result[key] = clamp(data[key]);
+      data[key] = clamp(data[key]);
     }
   }
-  return result;
+  return data;
 }
 
 // 记忆化字典: key = Schläfli 前缀 (e.g. '5', '5,3', '5,3,3'), value = sin(θ/2)

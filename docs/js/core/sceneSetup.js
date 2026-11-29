@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-const BLUE_1   = 0x7ec8D8
+const BLUE_1 = 0x7ec8D8
 const PURPLE_1 = 0xc9b8e0
 
 // ---- 1. 背景渐变 ----
@@ -110,14 +110,14 @@ function addLightsToScene(scene) {
 
 // ---- 3. 核心环境创建 ----
 // 每个视图一套独立的 WebGLRenderer + canvas, 均 append 到 #canvas-wrap
-export function createViewEnvironment(frustum, aspect) {
+function createViewEnvironment(frustum, aspect) {
   const scene = new THREE.Scene();
   scene.background = makeGradientBackground(BLUE_1, PURPLE_1);
   addLightsToScene(scene);
 
   const camera = new THREE.OrthographicCamera(
     -frustum * aspect, frustum * aspect,
-     frustum, -frustum, 0.1, 1000
+    frustum, -frustum, 0.1, 1000
   );
   camera.position.set(8, 8, 12);
   camera.lookAt(0, 0, 0);
@@ -155,7 +155,7 @@ const mouseNDC = new THREE.Vector2();
  * @param {Function} getIsRotating - 获取当前是否处于自动旋转状态
  * @returns {Function} updateFocusAnimation - 每帧需要调用的更新函数
  */
-export function initFocusControls(view, getIsRotating) {
+function initFocusControls(view, getIsRotating) {
   const { renderer, camera, controls } = view;
 
   let animating = false;
@@ -175,8 +175,8 @@ export function initFocusControls(view, getIsRotating) {
     if (getIsRotating()) return; // 自动旋转时禁用
 
     const rect = renderer.domElement.getBoundingClientRect();
-    mouseNDC.x =  ((e.clientX - rect.left) / rect.width)  * 2 - 1;
-    mouseNDC.y = -((e.clientY - rect.top)  / rect.height) * 2 + 1;
+    mouseNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouseNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
     raycaster.setFromCamera(mouseNDC, camera);
     const planeNormal = new THREE.Vector3();
@@ -188,9 +188,9 @@ export function initFocusControls(view, getIsRotating) {
     if (raycaster.ray.intersectPlane(plane, hitPoint)) {
       const offset = hitPoint.clone().sub(controls.target);
       animStartTarget = controls.target.clone();
-      animEndTarget   = controls.target.clone().add(offset);
-      animStartPos    = camera.position.clone();
-      animEndPos      = camera.position.clone().add(offset);
+      animEndTarget = controls.target.clone().add(offset);
+      animStartPos = camera.position.clone();
+      animEndPos = camera.position.clone().add(offset);
       animT = 0;
       animating = true;
     }
@@ -220,13 +220,13 @@ export function initFocusControls(view, getIsRotating) {
  * @param {Array} renderers - 所有 WebGLRenderer
  * @param {Array} labelRenderers - 所有 CSS2DRenderer
  */
-export function initWindowResize(frustum, cameras, renderers, labelRenderers) {
+function initWindowResize(frustum, cameras, renderers, labelRenderers) {
   window.addEventListener('resize', () => {
     const aspect = window.innerWidth / window.innerHeight;
     for (const cam of cameras) {
-      cam.left   = -frustum * aspect;
-      cam.right  =  frustum * aspect;
-      cam.top    =  frustum;
+      cam.left = -frustum * aspect;
+      cam.right = frustum * aspect;
+      cam.top = frustum;
       cam.bottom = -frustum;
       cam.updateProjectionMatrix();
     }
@@ -234,3 +234,9 @@ export function initWindowResize(frustum, cameras, renderers, labelRenderers) {
     labelRenderers.forEach(lr => lr.setSize(window.innerWidth, window.innerHeight));
   });
 }
+
+export {
+  createViewEnvironment,
+  initFocusControls,
+  initWindowResize
+};

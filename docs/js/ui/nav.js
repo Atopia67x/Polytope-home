@@ -89,7 +89,7 @@ function syncSubActive() {
  * 初始化导航
  * @param {Function} selectCallback - 二级选择变化时调用, 参数为视图 key
  */
-export function initNav(selectCallback) {
+function initNav(selectCallback) {
   onSelect = selectCallback;
 
   const items = document.querySelectorAll('.sidenav-item');
@@ -128,14 +128,20 @@ export function initNav(selectCallback) {
 /**
  * 供外部查询当前视图 key
  */
-export function getViewKey() {
+function getViewKey() {
   return currentViewKey;
 }
 
 /**
  * 窗口尺寸变化时重新对齐指示块 (由 main.js 的 resize 回调调用)
  */
-export function realignIndicator() {
+function realignIndicator() {
   const active = document.querySelector('.sidenav-item.active');
   if (active) moveIndicator(active);
 }
+
+export {
+  initNav,
+  getViewKey,
+  realignIndicator
+};

@@ -7,7 +7,7 @@
  * 根据当前模式同步三个模式按钮的 active 高亮
  * @param {string} currentMode - 'C' | 'F' | 'V'
  */
-export function syncModeButtons(currentMode) {
+function syncModeButtons(currentMode) {
   const subnav = document.getElementById('subnav');
   if (!subnav) return;
   const c = subnav.querySelector('#btn-mode-c');
@@ -18,7 +18,7 @@ export function syncModeButtons(currentMode) {
   if (v) v.classList.toggle('active', currentMode === 'V');
 }
 
-export function setupUI(mode, deps, target) {
+function setupUI(mode, deps, target) {
   const {
     setMode,
     stopAct,
@@ -32,7 +32,7 @@ export function setupUI(mode, deps, target) {
     // C 模式: 绑定切换按钮 · 滑块 · ±1 按钮
     // ==========================================
     const btnModeC = document.getElementById('btn-mode-c');
-    const rangeC    = document.getElementById('range-c');
+    const rangeC = document.getElementById('range-c');
     const rangeCVal = document.getElementById('range-c-val');
 
     let sliderFrame = 0;
@@ -114,3 +114,5 @@ export function setupUI(mode, deps, target) {
   // 返回同步函数
   return syncModeButtons;
 }
+
+export { syncModeButtons, setupUI };

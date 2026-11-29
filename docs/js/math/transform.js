@@ -38,7 +38,7 @@ export function affined(source) {
  * 1. 缩放 (Scalar) 矩阵 生成函数
  * @returns {THREE.Matrix4} - 缩放矩阵
  */
-export function Scalar(aSource, mode = 'identity', k = 1) {
+function Scalar(aSource, mode = 'identity', k = 1) {
   // 短路式 返回值
   if (mode === 'identity') {
     return new THREE.Matrix4().set(
@@ -128,8 +128,8 @@ export function Scalar(aSource, mode = 'identity', k = 1) {
  * @param {number[]} sets - 维面 下标列表
  * @returns {THREE.Vector3} 平均向量
  */
-export function vecToElement(source, sets) {
-  const [ vertexList ] = source;
+function vecToElement(source, sets) {
+  const [vertexList] = source;
 
   const vecList = sets.map(i => {
     const vi = vertexList[i];
@@ -163,7 +163,7 @@ export function vecToElement(source, sets) {
  * @param {...any} ids 维面 下标列表
  * @returns {THREE.Vector3[]} 维面 矢量
  */
-export function getDirectionId(source, mode, ...ids) {
+function getDirectionId(source, mode, ...ids) {
   const [vertexList, edgeList, faceList] = source;
 
   let id, id2 = 0;
@@ -204,7 +204,7 @@ export function getDirectionId(source, mode, ...ids) {
 }
 
 // 由模板和 mode 名称 生成 对齐向量
-export function getModeVector(source, modes, ...ids) {
+function getModeVector(source, modes, ...ids) {
   let mode, mode2 = undefined;
   if (typeof modes === 'string') {
     mode = modes; // modes: 字符串
@@ -277,7 +277,7 @@ export function getModeVector(source, modes, ...ids) {
  * 2. 旋转 (Rotator) 矩阵 生成函数
  * @returns {THREE.Matrix4} - 旋转矩阵
  */
-export function Rotator(aSource = [, ,], bSource = [, ,], aMode = 'identity', bMode = [,], ...ids) {
+function Rotator(aSource = [, ,], bSource = [, ,], aMode = 'identity', bMode = [,], ...ids) {
   // source 是顶点集、棱集和面集的集合
   // aSource: 形状对称群, bSource: 旋转对称群
 
@@ -334,7 +334,7 @@ export function Rotator(aSource = [, ,], bSource = [, ,], aMode = 'identity', bM
  * 3. 平移 (Translator) 矩阵 生成函数
  * @returns {THREE.Matrix4} - 平移矩阵
  */
-export function Translator(aSource = [, ,], bSource = [, ,], aMode = '', bMode = 'identity', k = 1, id) {
+function Translator(aSource = [, ,], bSource = [, ,], aMode = '', bMode = 'identity', k = 1, id) {
   // aSource: 形状对称群, bSource: 方向对称群
 
   if (bMode === 'identity') {
@@ -384,3 +384,8 @@ export function Translator(aSource = [, ,], bSource = [, ,], aMode = '', bMode =
     0, 0, 0, 1,
   );
 }
+
+export {
+  vecToElement,
+  Scalar, Rotator, Translator
+};

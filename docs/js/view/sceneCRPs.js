@@ -4,11 +4,11 @@
  */
 
 import { colorSet1 } from '../data/constants.js';
-const [YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE] = colorSet1;
+const [ YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE ] = colorSet1;
 
 import { makeShapeInCRPs } from '../core/renderer.js';
 
-export function makeNewScene(schlafli, rings, isTiling, target) {
+function makeNewScene(schlafli, rings, isTiling, target) {
   return makeShapeInCRPs(
     schlafli, rings, isTiling,
     {
@@ -21,3 +21,5 @@ export function makeNewScene(schlafli, rings, isTiling, target) {
     target
   );
 }
+
+export { makeNewScene };

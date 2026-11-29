@@ -6,6 +6,11 @@
  * 运行:
  *   node test/test.mjs
  */
+
+import {
+  RED, BLUE, GREEN, RESET
+} from '../js/data/constants.js';
+
 import {
   getDihedralAngle,
   getNDAffineCoordinateValues,
@@ -26,10 +31,6 @@ import {
 } from '../js/core/renderer.js';
 
 const DEG = 180 / Math.PI;
-const RED = '\x1b[31m';
-const GREEN = '\x1b[32m';
-const BLUE = '\x1b[34m';
-const RESET = '\x1b[0m';
 
 function fmtFixed(value, intWidth, decWidth) {
   if (!Number.isFinite(value)) {

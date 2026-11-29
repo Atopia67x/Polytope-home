@@ -5,12 +5,9 @@
  * 内部使用 列优先 (Column-Major) 存储
  */
 
-const RED = '\x1b[31m';
-const GREEN = '\x1b[32m';
-const BLUE = '\x1b[34m';
-const RESET = '\x1b[0m';
+import { RED, RESET } from '../../data/constants.js';
 
-export class MatrixX {
+class MatrixX {
   constructor(n, elements = null) {
     if (n < 1 || n > 10) {
       throw new Error(`${RED}MatrixX 维度限制在 1 ~ 10 之间, 收到 ${n}${RESET}`);
@@ -247,18 +244,20 @@ export class MatrixX {
 }
 
 /**
- * 通用判断：是否是一个矩阵 (兼容 MatrixX 和 Three.js 的 Matrix)
+ * 通用判断: 是否是矩阵
  */
-export function isMatrix(data) {
-  return data && (data.isMatrixX || data.isMatrix3 || data.isMatrix4);
+function isMatrix(data) {
+  return data && data.isMatrixX;
 }
 
 /**
  * 获取矩阵的维度 (2~10)
  */
-export function getMatrixDimension(m) {
+function getMatrixDimension(m) {
   if (m.isMatrixX) return m.n;
   if (m.isMatrix3) return 3;
   if (m.isMatrix4) return 4;
   return 0;
 }
+
+export { MatrixX, isMatrix, getMatrixDimension };

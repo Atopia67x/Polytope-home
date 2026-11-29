@@ -3,19 +3,17 @@
  * 实现 生成 多胞形 对称群列表 (Symmetry Group List)
  * 实现 生成 多胞形 偏序集 (Poset)
  */
+
+import { RED, RESET } from '../../data/constants.js'
+
+import { EPS } from '../linear/vectorX.js';
 import {
-  EPS,
   dimensionSymbols,
   dimensionElements,
   clamp,
   generateSymmtrySeqMatrix,
   getNDBasicVec
 } from './geometry.js';
-
-const RED = '\x1b[31m';
-const GREEN = '\x1b[32m';
-const BLUE = '\x1b[34m';
-const RESET = '\x1b[0m';
 
 // 施莱夫利列表 相同
 function isSchlafliEqual(a, b) {
@@ -31,7 +29,7 @@ function isSchlafliEqual(a, b) {
  * @param {number} k 唯一环 所在的维数
  * @returns {string[]} 对称序列群 列表 (e.g. ['', 'e', 've'])
  */
-export function makeSymmetryGroupList(schlafli, k) {
+function makeSymmetryGroupList(schlafli, k) {
   const n = schlafli.length + 1;
 
   if (k < 0) {
@@ -231,7 +229,7 @@ const posetListCache = new Map();
  * @param {number[]} schlafli - 施莱夫利符号
  * @returns {any[]} - 偏序集 列表 (vertexList 存储 序列)
  */
-export function buildPosetList(schlafli) {
+function buildPosetList(schlafli) {
   const key = schlafli.join(',');
   if (posetListCache.has(key)) return posetListCache.get(key);
 
@@ -316,7 +314,7 @@ const posetCache = new Map();
  * @param {number[]} schlafli - 施莱夫利符号
  * @returns {function(VectorX): any[]} - 偏序集方法 函数
  */
-export function buildPoset(schlafli) {
+function buildPoset(schlafli) {
   const n = schlafli.length + 1;
 
   if (schlafli.length < 1) {
@@ -359,3 +357,5 @@ export function buildPoset(schlafli) {
   posetCache.set(key, posetBuilder);
   return posetBuilder;
 }
+
+export { buildPosetList, buildPoset };

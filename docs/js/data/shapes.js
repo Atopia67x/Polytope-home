@@ -6,7 +6,7 @@
 import { PHI, PH2, SQ5, SQ1P2, SQ8 } from './constants.js';
 
 // ---- 1. 正十二面体 (Dodecadedron, Doe) ----
-export const DoeVertexList = [
+const DoeVertexList = [
   [PHI, -1 / PHI, 0],
   [PHI, 1 / PHI, 0],
   [1, 1, 1],
@@ -32,7 +32,7 @@ export const DoeVertexList = [
   [-PHI, 1 / PHI, 0],
 ];
 
-export const DoeEdgeList = [
+const DoeEdgeList = [
   [0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
   [4, 5], [0, 6], [1, 7], [2, 8], [3, 9],
 
@@ -43,7 +43,7 @@ export const DoeEdgeList = [
   [19, 15], [15, 16], [16, 17], [17, 18], [18, 19],
 ];
 
-export const DoeFaceList = [
+const DoeFaceList = [
   [0, 1, 2, 3, 4],
 
   [4, 0, 6, 11, 5],
@@ -61,33 +61,33 @@ export const DoeFaceList = [
   [15, 16, 17, 18, 19],
 ];
 
-export const Doe = [DoeVertexList, DoeEdgeList, DoeFaceList];
+const Doe = [DoeVertexList, DoeEdgeList, DoeFaceList];
 
 // ---- 2. 正四面体 (Tetrahedron, Tet) ----
-export const TetVertexList = [
+const TetVertexList = [
   [PHI / SQ8, PHI / 2, 0],
   [PHI / SQ8, -PHI / 2, 0],
   [-PHI / SQ8, 0, PHI / 2],
   [-PHI / SQ8, 0, -PHI / 2],
 ];
 
-export const TetEdgeList = [
+const TetEdgeList = [
   [0, 1],
   [0, 2], [0, 3], [1, 2], [1, 3],
   [2, 3],
 ];
 
-export const TetFaceList = [
+const TetFaceList = [
   [0, 1, 2],
   [0, 1, 3],
   [0, 2, 3],
   [1, 2, 3],
 ];
 
-export const Tet = [TetVertexList, TetEdgeList, TetFaceList];
+const Tet = [TetVertexList, TetEdgeList, TetFaceList];
 
 // ---- 3. 正五边形 (Pantagon, Peg) ----
-export const PegVertexList = [
+const PegVertexList = [
   [PH2 / 2 / SQ1P2, 0, 1 / 2],
   [PH2 / 2 / SQ1P2, 0, -1 / 2],
   [-1 / 2 / SQ1P2, 0, -PHI / 2],
@@ -95,16 +95,18 @@ export const PegVertexList = [
   [-1 / 2 / SQ1P2, 0, PHI / 2],
 ];
 
-export const PegEdgeList = [
+const PegEdgeList = [
   [0, 1], [1, 2], [2, 3], [3, 4], [4, 0],
 ];
 
-export const PegFaceList = [
+const PegFaceList = [
   [0, 1, 2, 3, 4],
   [0, 4, 3, 2, 1],
 ];
 
-export const Peg = [PegVertexList, PegEdgeList, PegFaceList];
+const Peg = [PegVertexList, PegEdgeList, PegFaceList];
+
+export { Doe, Tet, Peg };
 
 // 大星形十二面体 (Gissid)
 /*const GissidAddvertexList = [

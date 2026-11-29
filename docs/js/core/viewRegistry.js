@@ -32,7 +32,7 @@ function makeControls(camera, domElement) {
  * @returns {Object} viewDefs - key 为视图标识, value 含 scene / camera / label /
  *   renderer / spawnedGroups / controls / target / focus
  */
-export function buildViews(frustum, aspect, getIsRotating) {
+function buildViews(frustum, aspect, getIsRotating) {
   // 1. 创建六套环境 (每套独立 scene / camera / renderer / labelRenderer)
   const envC = createViewEnvironment(frustum, aspect);
   const envF = createViewEnvironment(frustum, aspect);
@@ -63,3 +63,5 @@ export function buildViews(frustum, aspect, getIsRotating) {
 
   return viewDefs;
 }
+
+export { buildViews };

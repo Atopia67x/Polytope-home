@@ -3,12 +3,12 @@
  * N 维向量类 (2 <= n <= 10)
  */
 
-const RED = '\x1b[31m';
-const GREEN = '\x1b[32m';
-const BLUE = '\x1b[34m';
-const RESET = '\x1b[0m';
+import { RED, RESET } from '../../data/constants.js';
 
-export class VectorX {
+// 浮点误差容差
+export const EPS = 1e-10;
+
+class VectorX {
   constructor(n, elements = null) {
     if (n < 1 || n > 10) {
       throw new Error(`${RED}VectorX 维度限制在 1 ~ 10 之间, 收到 ${n}${RESET}`);
@@ -42,11 +42,12 @@ export class VectorX {
 
   normalize() {
     const len = this.length();
-    const res = this.clone();
-    if (len > 1e-12) {
-      for (let i = 0; i < this.n; i++) res.elements[i] /= len;
+    if (len <= EPS) {
+      console.warn(`${RED}[VectorX] 试图归一化零向量: [${this.elements}]${RESET}`);
+      return this;
     }
-    return res;
+    this.elements.forEach((val, i, arr) => arr[i] = val / len);
+    return this;
   }
 
   dot(vec) {
@@ -62,41 +63,31 @@ export class VectorX {
     if (!vec.isVectorX || this.n !== vec.n) {
       throw new Error(`${RED}VectorX.add: 维度不匹配或非 VectorX${RESET}`);
     }
-    const res = new VectorX(this.n);
-    for (let i = 0; i < this.n; i++) {
-      res.elements[i] = this.elements[i] + vec.elements[i];
-    }
-    return res;
+    return new VectorX(this.n, this.elements.map((v, i) => v + vec.elements[i]));
   }
 
   sub(vec) {
     if (!vec.isVectorX || this.n !== vec.n) {
       throw new Error(`${RED}VectorX.sub: 维度不匹配或非 VectorX${RESET}`);
     }
-    const res = new VectorX(this.n);
-    for (let i = 0; i < this.n; i++) {
-      res.elements[i] = this.elements[i] - vec.elements[i];
-    }
-    return res;
+    return new VectorX(this.n, this.elements.map((v, i) => v - vec.elements[i]));
   }
 
   /**
-   * 左乘矩阵 (M · V)
-   * 矩阵是列优先存储的
-   * @param {MatrixX} mat 
-   * @returns {VectorX} 新的向量
+   * 左乘矩阵 (M V) \
+   * @param {MatrixX} mat 左乘矩阵
+   * @returns {VectorX} 新向量
    */
   applyMatrix(mat) {
     if (!mat.isMatrixX || this.n !== mat.n) {
       throw new Error(`${RED}VectorX.applyMatrix: 维度不匹配或非 MatrixX${RESET}`);
     }
     const res = new VectorX(this.n);
-    const n = this.n;
-    for (let row = 0; row < n; row++) {
+    for (let row = 0; row < this.n; row++) {
       let sum = 0;
-      for (let col = 0; col < n; col++) {
+      for (let col = 0; col < this.n; col++) {
         // elements[列 * n + 行]
-        sum += mat.elements[col * n + row] * this.elements[col];
+        sum += mat.elements[col * this.n + row] * this.elements[col];
       }
       res.elements[row] = sum;
     }
@@ -109,18 +100,17 @@ export class VectorX {
 }
 
 /**
- * 通用判断：是否是一个向量 (兼容 VectorX 和 Three.js 的 Vector)
+ * 通用判断: 是否是向量
  */
-export function isVector(data) {
-  return data && (data.isVectorX || data.isVector3 || data.isVector4);
+function isVector(data) {
+  return data && data.isVectorX;
 }
 
 /**
  * 获取向量的维度 (2~10)
  */
-export function getVectorDimension(v) {
-  if (v.isVectorX) return v.n;
-  if (v.isVector3) return 3;
-  if (v.isVector4) return 4;
-  return 0;
+function getVectorDimension(v) {
+  return isVector(v) ? v.n : 0;
 }
+
+export { VectorX, isVector, getVectorDimension };

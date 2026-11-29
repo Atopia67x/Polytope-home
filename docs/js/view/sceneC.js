@@ -5,7 +5,7 @@
  */
 
 import { PHI, SQ5, PH2, colorSet1 } from '../data/constants.js';
-const [YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE] = colorSet1;
+const [ YELLOW_1, GREEN_1, BLUE_1, PURPLE_1, WHITE ] = colorSet1;
 
 import { Doe } from '../data/shapes.js';
 import { Scalar, Rotator, Translator } from '../math/transform.js';
@@ -20,17 +20,17 @@ const startList = [
 const showList = [
   [3, 11],
   [2, 17], [2, 18], [2, 19], [2, 15], [2, 16],
-  [3, 7],  [3, 8],  [3, 9],  [3, 10], [3, 6],
+  [3, 7], [3, 8], [3, 9], [3, 10], [3, 6],
   [1, 11],
   [2, 10], [2, 11], [2, 12], [2, 13], [2, 14],
-  [1, 7],  [1, 8],  [1, 9],  [1, 10], [1, 6],
-  [2, 6],  [2, 5],  [2, 9],  [2, 8],  [2, 7],
+  [1, 7], [1, 8], [1, 9], [1, 10], [1, 6],
+  [2, 6], [2, 5], [2, 9], [2, 8], [2, 7],
   [0, 0],
 
-  [1, 1],  [1, 2],  [1, 5],  [1, 4],  [1, 3],
-  [3, 3],  [3, 2],  [3, 1],  [3, 5],  [3, 4],
+  [1, 1], [1, 2], [1, 5], [1, 4], [1, 3],
+  [3, 3], [3, 2], [3, 1], [3, 5], [3, 4],
   [1, 0],
-  [2, 1],  [2, 0],  [2, 4],  [2, 3],  [2, 2],
+  [2, 1], [2, 0], [2, 4], [2, 3], [2, 2],
   [3, 0],
 ];
 
@@ -119,7 +119,7 @@ function makeDoe(layer, target, id) {
 
 // ---- 建造过程 ----
 // isValid 为外部传入的令牌校验函数，返回 false 时提前结束
-async function createDoe(sleep, T=200, isValid=()=>true, target) {
+async function createDoe(sleep, T = 200, isValid = () => true, target) {
   if (!isValid()) return;
   for (const [k, i] of startList) {
     makeDoe(k, target, i);
@@ -132,14 +132,14 @@ async function createDoe(sleep, T=200, isValid=()=>true, target) {
 
   for (const [k, i] of showList) {
     if (!isValid()) return;
-    if(k !== 0) {
+    if (k !== 0) {
       if (T !== 0) {
         await sleep(T);
       }
     }
     if (!isValid()) return;
     makeDoe(k, target, i);
-    if(k !== 0) {
+    if (k !== 0) {
       if (T !== 0) {
         await sleep(T);
       }
@@ -149,7 +149,7 @@ async function createDoe(sleep, T=200, isValid=()=>true, target) {
 
 // ---- 删除过程 -----
 // isValid 为外部传入的令牌校验函数，返回 false 时提前结束
-async function rewind(sleep, T=200, isValid=()=>true, target) {
+async function rewind(sleep, T = 200, isValid = () => true, target) {
   if (T !== 0) {
     await sleep(10 * T);
   }
@@ -157,14 +157,14 @@ async function rewind(sleep, T=200, isValid=()=>true, target) {
 
   for (const [k, i] of [...showList].reverse()) {
     if (!isValid()) return;
-    if(k !== 0) {
-      if(T !== 0) {
+    if (k !== 0) {
+      if (T !== 0) {
         await sleep(T);
       }
     }
     if (!isValid()) return;
     deletes(colorName[k] + i, target);
-    if(k !== 0) {
+    if (k !== 0) {
       if (T !== 0) {
         await sleep(T);
       }
@@ -175,7 +175,7 @@ async function rewind(sleep, T=200, isValid=()=>true, target) {
 // ---- 增量更新 ----
 // n 为新的前缀项数
 // 先补足 startList 中缺失的项, 再在 showList 上按差值增删
-export function renderCIncremental(n, target) {
+function renderCIncremental(n, target) {
   const count = Math.max(0, Math.min(n, showList.length));
 
   // 若 C 场景为空, 先补上 startList 的初始项
@@ -210,7 +210,7 @@ let actToken = 0;
 
 // myToken 为本次 act 循环的代次
 // isValid 校验令牌与运行标志，令牌不匹配说明该循环已被取代
-export async function act(myToken, sleep, target) {
+async function act(myToken, sleep, target) {
   const isValid = () => isActRunning && actToken === myToken;
   while (isValid()) {
     await createDoe(sleep, 200, isValid, target);
@@ -224,7 +224,7 @@ export async function act(myToken, sleep, target) {
 }
 
 // 启动 120cell-C 的建造循环
-export function startAct(sleep, target) {
+function startAct(sleep, target) {
   if (isActRunning) return;
   isActRunning = true;
   actToken++;
@@ -232,7 +232,12 @@ export function startAct(sleep, target) {
 }
 
 // 停止 120cell-C 的建造循环
-export function stopAct() {
+function stopAct() {
   isActRunning = false;
   actToken++;
 }
+
+export {
+  renderCIncremental,
+  startAct, stopAct
+};

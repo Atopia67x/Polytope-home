@@ -1,18 +1,20 @@
 <!--
   ============================================================
-  多胞形 3D 引擎
+  多胞形微型引擎 ND-Polytopia
   (v0.1.0)
   ============================================================
 -->
 
 <!DOCTYPE html>
 <html lang="zh">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>多胞形微型引擎 ND-Polytopia</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
 
   <!-- 左侧竖排一级选择栏: 120cells / CRPs / others -->
@@ -25,7 +27,7 @@
 
   <!-- 顶部二级选择栏: 内容由 nav.js 按一级选择动态渲染 -->
   <div id="subnav"></div>
-  
+
   <div id="canvas-wrap"></div>
 
   <!-- others 占位: 黑色背景 + 中心文字 -->
@@ -41,13 +43,13 @@
     <span class="val" id="range-c-val">45</span>
   </div>
 
-<!--
+  <!--
   <div id="ui">
   <button id="btn-start">开始录制</button>
   <button id="btn-stop">停止并下载</button>
   </div>
 -->
-  
+
   <div id="hint">
     推荐使用 Chrome 浏览器 · <b>左键拖</b> 旋转 ·
     <b>滚轮</b> 缩放 ·
@@ -66,4 +68,5 @@
 
   <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>

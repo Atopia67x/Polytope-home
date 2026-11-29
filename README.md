@@ -1,15 +1,14 @@
 # Welcome to *Polytope Home*!
 欢迎来到 <mark>*络琪 玩具厂*</mark> !
 
-## 
+## Introduction
+仓库简介:
 - Personal *magical* works~ ₍^˶ ╸𖥦  ╸˵^₎⟆\
 存放个人神秘作品的地方~
 - by ***Atopia***💜💛 \
 来自作者***络琪***
-- Math inspiration from *Dec 25, 2024* \
-数学灵感源于 *2024.12.25* (๑╹ヮ╹๑)
-- Repository created on *Aug 7, 2026* \
-仓库建立于 *2026.8.7*
+- Math inspiration from <mark>*Dec 25, 2024*</mark> \
+数学灵感源于 <mark>*2024.12.25*</mark> (๑╹ヮ╹๑)
 - First committed on **Oct 4th, 2026** \
 第一次提交于 **2026.10.4** (◍•ᴗ•◍)
 
@@ -34,6 +33,7 @@ Hand-derived ***math*** · AI-assisted ***code*** \
 - [x] 初步实践 [CRPs 方法论](./开发日志.md#261103) (11.3)
 - [x] 引入 交换按钮 · 多场景切换按钮; 增加左侧导航按钮 (11.7)
 - [x] 重构为 通用 向量与矩阵类型 ([VectorX · MatrixX](./开发日志.md#261115)) (11.15)
+- [x] 发布 v0.1.0, [ndpolytopia](./开发日志.md#261129) 域名上线 (11.29)
 - [ ] 实践其他的 图形建模方法论
 - [ ] 其他 页面美术设计
 - [ ] 其他 可读性·可复用 的需求

@@ -6,19 +6,68 @@
 
 import { RED, RESET } from '../../data/constants.js'
 
-import { EPS } from '../linear/vectorX.js';
+import { VectorX, EPS } from '../linear/vectorX.js';
+import { MatrixX } from '../linear/matrixX.js';
 import {
   dimensionSymbols,
   dimensionElements,
   clamp,
-  generateSymmtrySeqMatrix,
-  getNDBasicVec
+  getReflectionMatrices,
+  getBasicVec
 } from './geometry.js';
 
 // 施莱夫利列表 相同
 function isSchlafliEqual(a, b) {
   const eq = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
   return eq(a, b);
+}
+
+// 记忆化字典
+const seqmatrixCache = new Map();
+
+// 用于递归迭代的函数
+function generateSeqToMatrix(matrices, schlafli, symmetrySeq) {
+  const n = schlafli.length + 1; // 维度
+
+  const key = `${schlafli.join(',')}_|_${symmetrySeq}`; // e.g. '4,3_|_fev'
+
+  // 缓存 存在
+  if (seqmatrixCache.has(key)) {
+    return seqmatrixCache.get(key);
+  }
+
+  // 递归触底, 返回单位矩阵
+  if (symmetrySeq.length === 0) {
+    const idt = MatrixX.identity(n);
+    seqmatrixCache.set(key, idt);
+    return idt;
+  }
+
+  const dims = dimensionSymbols;
+  const [first, rest] = [symmetrySeq.slice(0, 1), symmetrySeq.slice(1)];
+
+  const leftMatrix = matrices[dims.indexOf(first)];
+  const rightMatrix = generateSeqToMatrix(matrices, schlafli, rest);
+
+  // 附加了 浮点误差钳制 (Clamp)
+  const resMatrix = clamp(leftMatrix.clone().multiply(rightMatrix));
+  seqmatrixCache.set(key, resMatrix);
+
+  return resMatrix;
+}
+
+/**
+ * 由对称序列 (symmetrySeq) 生成 总对称矩阵
+ * @param {number[]} schlafli 施莱夫利符号
+ * @param {string} symmetrySeq 对称序列
+ * @returns {MatrixX} 对称矩阵
+ */
+// 用于外部调用的函数
+function generateSymmtrySeqMatrix(schlafli, symmetrySeq) {
+  // 只需算一次矩阵 (Matrix, pl. Matrices)
+  const matrices = getReflectionMatrices(schlafli);
+
+  return generateSeqToMatrix(matrices, schlafli, symmetrySeq);
 }
 
 /**
@@ -52,7 +101,7 @@ function makeSymmetryGroupList(schlafli, k) {
   rings[k] = 'x';
 
   // 2. 获取 N 维通用基向量
-  const basicVec = getNDBasicVec(schlafli, rings);
+  const basicVec = getBasicVec(schlafli, rings);
 
   const dims = dimensionSymbols.slice(0, n);
   const res = ['']; // 去重序列
@@ -473,7 +522,7 @@ function cleanPoset(poset, isTiling = false) {
       }
     }
 
-    if (newEdgesSet.size < 3) continue;
+    // if (newEdgesSet.size < 3) continue;
 
     // 利用邻接表在该面内部寻找闭环
     const adj = new Map();

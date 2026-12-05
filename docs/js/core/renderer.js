@@ -7,7 +7,7 @@ import * as THREE from 'three';
 
 import { WHITE, lightenColor } from '../data/constants.js';
 import { affined } from '../math/transform.js';
-import { getNDBasicVec } from '../math/polytope/geometry.js';
+import { getBasicVec } from '../math/polytope/geometry.js';
 import { buildPoset, cleanPoset } from '../math/polytope/symmetry.js';
 
 const DEG = 180 / Math.PI;
@@ -215,7 +215,7 @@ function makeShapeTransformed(source, scalar, rotator, translator, opts = {}, ta
  */
 function makeShapeInCRPs(schlafli, rings, isTiling = false, opts, target) {
   const builder = buildPoset(schlafli)
-  const basicVec = getNDBasicVec(schlafli, rings);
+  const basicVec = getBasicVec(schlafli, rings);
   const poset = builder(basicVec);
   return make3DShapeFromPoset(cleanPoset(poset, isTiling), opts, target);
 }

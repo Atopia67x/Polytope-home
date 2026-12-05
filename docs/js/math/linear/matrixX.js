@@ -6,6 +6,7 @@
  */
 
 import { RED, RESET } from '../../data/constants.js';
+import { VectorX } from './vectorX.js';
 
 class MatrixX {
   constructor(n, elements = null) {
@@ -25,9 +26,7 @@ class MatrixX {
    * 兼容 set 传入 n*n 个数字, 或者传入 n 个 VectorX (列向量)
    */
   set(...args) {
-    if (args.length === this.n * this.n) {
-      this.elements = new Float64Array(args);
-    } else if (args.length === this.n && args[0].isVectorX) {
+    if (args.length === this.n && args[0].isVectorX) {
       // 传入 n 个 VectorX, 每个代表一列
       let idx = 0;
       for (let col = 0; col < this.n; col++) {
@@ -35,6 +34,8 @@ class MatrixX {
           this.elements[idx++] = args[col].elements[row];
         }
       }
+    } else if (args.length === this.n * this.n) {
+      this.elements = new Float64Array(args);
     } else {
       throw new Error(`${RED}MatrixX.set: 参数数量或类型错误${RESET}`);
     }
@@ -45,12 +46,27 @@ class MatrixX {
     return new MatrixX(this.n, this.elements);
   }
 
-  static identity(n) {
-    const m = new MatrixX(n);
-    for (let i = 0; i < n; i++) {
-      m.elements[i * n + i] = 1;
+  /**
+   * 按列优先拆分为 VectorX 数组
+   * @returns {VectorX[]} N 个列向量
+   */
+  toVectors() {
+    const n = this.n;
+    const res = [];
+    for (let col = 0; col < n; col++) {
+      // 列优先存储, 第 col 列连续存放, 直接切片
+      const vec = this.elements.slice(col * n, (col + 1) * n);
+      res.push(new VectorX(n).set(...vec));
     }
-    return m;
+    return res;
+  }
+
+  static identity(n) {
+    const res = new MatrixX(n);
+    for (let i = 0; i < n; i++) {
+      res.elements[i * n + i] = 1;
+    }
+    return res;
   }
 
   transpose() {
@@ -64,7 +80,27 @@ class MatrixX {
     return res;
   }
 
-  multiply(mat) {
+  add(mat) {
+    if (!mat.isMatrixX || this.n !== mat.n) {
+      throw new Error(`${RED}MatrixX.add: 维度不匹配或非 MatrixX${RESET}`);
+    }
+    return new MatrixX(this.n, this.elements.map((v, i) => v + mat.elements[i]));
+  }
+
+  sub(mat) {
+    if (!mat.isMatrixX || this.n !== mat.n) {
+      throw new Error(`${RED}MatrixX.sub: 维度不匹配或非 MatrixX${RESET}`);
+    }
+    return new MatrixX(this.n, this.elements.map((v, i) => v - mat.elements[i]));
+  }
+
+  multiply(v) {
+    if (typeof v === 'number') {
+      const res = new MatrixX(this.n);
+      res.elements = this.elements.map(x => x * v);
+      return res;
+    }
+    const mat = v;
     if (!mat.isMatrixX || this.n !== mat.n) {
       throw new Error(`${RED}MatrixX.multiply: 维度不匹配或非 MatrixX${RESET}`);
     }
@@ -81,6 +117,19 @@ class MatrixX {
       }
     }
     return res;
+  }
+
+  // 外积
+  static outer(a, b) {
+    if (!a.isVectorX || !b.isVectorX || a.n !== b.n) {
+      throw new Error(`${RED}outer: 维度不匹配或非 VectorX${RESET}`);
+    }
+    const n = a.n;
+    const m = new MatrixX(n);
+    for (let col = 0; col < n; col++)
+      for (let row = 0; row < n; row++)
+        m.elements[col * n + row] = a.elements[row] * b.elements[col];
+    return m;
   }
 
   /**

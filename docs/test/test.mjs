@@ -12,11 +12,12 @@ import {
 } from '../js/data/constants.js';
 
 import {
-  getDihedralAngle,
-  getNDAffineCoordinateValues,
-  getNDReflectionNormalVecs,
-  getNDReflectionMatrices,
-  getNDBasicVec
+  clamp,
+  getAxisCosine,
+  getAxes,
+  getNormalVecs,
+  getNormalMatrices,
+  getBasicVec
 } from '../js/math/polytope/geometry.js';
 
 import {
@@ -30,14 +31,21 @@ import {
   cleanPoset
 } from '../js/core/renderer.js';
 
-const schlafli = [4, 4];
-const rings = ['x', 'o', 'o'];
+import {
+  VectorX
+} from '../js/math/linear/vectorX.js';
 
-const builder = buildPoset(schlafli)
-const basicVec = getNDBasicVec(schlafli, rings);
-const poset = builder(basicVec);
-const cleanedPoset = cleanPoset(poset);
-console.log(`\n\n未去重 Poset: `, schlafli, rings, poset);
-console.log(`\n\n去重 Poset: `, schlafli, rings, cleanedPoset);
+import {
+  MatrixX
+} from '../js/math/linear/matrixX.js';
+
+const schlafli = [4, 3];
+const rings = ['x', 'o', 'o'];
+// const builder = buildPoset(schlafli)
+// const basicVec = getBasicVec(schlafli, rings);
+// const poset = builder(basicVec);
+// const cleanedPoset = cleanPoset(poset);
+// console.log(`\n\n未去重 Poset: `, schlafli, rings, poset);
+// console.log(`\n\n去重 Poset: `, schlafli, rings, cleanedPoset);
 
 console.log('\n全部测试执行完毕. ');
